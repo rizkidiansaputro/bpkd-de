@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  # ---------------------------------------------------------------------------
+  # Service 1: PostgreSQL 17 Alpine Database
+  # ---------------------------------------------------------------------------
+  postgres:
+    image: postgres:17-alpine
+    container_name: bpkd_postgres_db
+    restart: always
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-bpkd_de_db}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres123}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-bpkd_de_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - bpkd_de_network
+
+  # ---------------------------------------------------------------------------
+  # Service 2: Data Engineer Dev Environment (Python 3.12+, uv, Git, Docker CLI)
+  # ---------------------------------------------------------------------------
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bpkd_de_app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres123}@postgres:5432/${POSTGRES_DB:-bpkd_de_db}
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - .:/app
+      - /var/run/docker.sock:/var/run/docker.sock # Mounting Docker socket (DooD / Docker CLI)
+    working_dir: /app
+    command: tail -f /dev/null
+    networks:
+      - bpkd_de_network
+
+networks:
+  bpkd_de_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local
