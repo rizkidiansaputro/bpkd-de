@@ -1,0 +1,26 @@
+[
+  {
+    "kode_skpd": "1.01.0.00.0.00.01.0000",
+    "nama_skpd": "Dinas Pendidikan DKI Jakarta",
+    "kode_rekening": "5.1.02.01.01.0024",
+    "nama_sub_kegiatan": "Pengadaan Alat Tulis Kantor BPKD",
+    "pagu_anggaran": 150000000.0,
+    "realisasi_anggaran": 125500000.0
+  },
+  {
+    "kode_skpd": "1.02.0.00.0.00.01.0000",
+    "nama_skpd": "Dinas Kesehatan DKI Jakarta",
+    "kode_rekening": "5.1.02.02.01.0005",
+    "nama_sub_kegiatan": "Pemeliharaan Sarana dan Prasarana Data Center",
+    "pagu_anggaran": 450000000.0,
+    "realisasi_anggaran": 410000000.0
+  },
+  {
+    "kode_skpd": "2.01.0.00.0.00.01.0000",
+    "nama_skpd": "BPKD DKI Jakarta",
+    "kode_rekening": "5.2.02.05.01.0001",
+    "nama_sub_kegiatan": "Pengembangan Sistem Informasi Keuangan Daerah (SIPD)",
+    "pagu_anggaran": 1200000000.0,
+    "realisasi_anggaran": 980000000.0
+  }
+]

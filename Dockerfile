@@ -27,6 +27,9 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 # Set working directory
 WORKDIR /app
 
+# Tambahkan baris ini agar dependensi otomatis terpasang permanen di dalam Image Library python depend permanen (pandas, polars, psycopg2-binary, sqlalchemy, "psycopg[binary]", pyarrow)
+RUN uv pip install --system pandas polars psycopg2-binary sqlalchemy "psycopg[binary]" pyarrow
+
 # Copy seluruh project ke container
 COPY . /app
 

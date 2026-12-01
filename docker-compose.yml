@@ -39,6 +39,7 @@ services:
       postgres:
         condition: service_healthy
     environment:
+      - TZ=Asia/Jakarta
       - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres123}@postgres:5432/${POSTGRES_DB:-bpkd_de_db}
       - PYTHONUNBUFFERED=1
     volumes:
